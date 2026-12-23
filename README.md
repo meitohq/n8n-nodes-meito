@@ -17,7 +17,9 @@ was released with. It has no dependencies of its own, and it works as a tool for
 
 In n8n: **Settings**, **Community Nodes**, **Install**, then enter `@meitohq/n8n-nodes-meito`.
 See n8n's [community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation/)
-for self-hosted installs.
+for self-hosted installs. Until n8n has verified the node, n8n 3 answers that the package is not
+vetted for installation: start n8n with `N8N_UNVERIFIED_PACKAGES_ENABLED=true`, then install it
+again.
 
 ## Credentials
 

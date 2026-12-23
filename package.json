@@ -1,6 +1,6 @@
 {
   "name": "@meitohq/n8n-nodes-meito",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node for the Meito API: read catalogs and change listings across stores and marketplaces, with a preview before every write and an undo after it.",
   "author": {
     "name": "Meito",
