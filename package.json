@@ -1,0 +1,57 @@
+{
+  "name": "@meitohq/n8n-nodes-meito",
+  "version": "0.1.0",
+  "description": "n8n node for the Meito API: read catalogs and change listings across stores and marketplaces, with a preview before every write and an undo after it.",
+  "author": {
+    "name": "Meito",
+    "email": "pere@meito.dev"
+  },
+  "license": "MIT",
+  "homepage": "https://meito.dev/docs/n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meitohq/n8n-nodes-meito.git"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "meito",
+    "ecommerce",
+    "shopify",
+    "woocommerce",
+    "prestashop",
+    "ebay",
+    "etsy"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "dev": "n8n-node dev"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/MeitoApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Meito/Meito.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.6.3",
+    "eslint": "9.39.4",
+    "n8n-workflow": "2.50.11",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

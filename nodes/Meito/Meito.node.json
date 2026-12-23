@@ -1,0 +1,10 @@
+{
+  "node": "@meitohq/n8n-nodes-meito.meito",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Sales", "Data & Storage"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://meito.dev/docs/n8n" }],
+    "primaryDocumentation": [{ "url": "https://meito.dev/docs/n8n" }]
+  }
+}
