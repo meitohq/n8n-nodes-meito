@@ -28,6 +28,10 @@ export const RESOURCES: readonly MeitoResource[] = [
     "name": "Matching"
   },
   {
+    "value": "stockSync",
+    "name": "Stock Sync"
+  },
+  {
     "value": "changes",
     "name": "Changes"
   },
@@ -753,6 +757,99 @@ export const OPERATIONS: readonly MeitoOperation[] = [
     ]
   },
   {
+    "resource": "stockSync",
+    "operation": "syncsList",
+    "operationId": "syncs.list",
+    "name": "List Stock Syncs",
+    "action": "List stock syncs",
+    "description": "The matches whose stock Meito keeps in step, those on and those that stopped, with the reason. Each write a sync makes is an ordinary change with requested_via sync: read them with GET /v1/changes.",
+    "httpMethod": "GET",
+    "path": "/v1/stock-syncs",
+    "paramsIn": "query",
+    "paginated": true,
+    "pageLimit": 100,
+    "splitsData": true,
+    "destructive": null,
+    "fields": [
+      {
+        "name": "matchId",
+        "field": "match_id",
+        "displayName": "Match ID",
+        "type": "string",
+        "required": false,
+        "description": "Only this match's sync."
+      },
+      {
+        "name": "status",
+        "field": "status",
+        "displayName": "Status",
+        "type": "string",
+        "required": false,
+        "description": "Only these.",
+        "values": [
+          "on",
+          "stopped"
+        ]
+      }
+    ]
+  },
+  {
+    "resource": "stockSync",
+    "operation": "syncsStart",
+    "operationId": "syncs.start",
+    "name": "Start Stock Sync",
+    "action": "Start stock sync",
+    "description": "From now on, when the stock of a matched product changes in one store, Meito writes the same change to the others without asking, until you stop it. Get the user's agreement first. Every store must hold the same stock to start; one that differs is refused with each store's number, so set them equal with a change and start again. Sales in several stores at once are added up. Meito stops a match by itself, and says why, when it cannot tell the right number. Works on Shopify and WooCommerce stores, and on every sandbox store. It shortens the time in which two stores can sell the same last item; it cannot rule it out.",
+    "httpMethod": "POST",
+    "path": "/v1/stock-syncs",
+    "paramsIn": "body",
+    "paginated": false,
+    "splitsData": true,
+    "destructive": true,
+    "fields": [
+      {
+        "name": "matchIds",
+        "field": "match_ids",
+        "displayName": "Match IDs",
+        "type": "string-list",
+        "required": true,
+        "description": "The matches whose stores follow each other from now on."
+      }
+    ]
+  },
+  {
+    "resource": "stockSync",
+    "operation": "syncsStop",
+    "operationId": "syncs.stop",
+    "name": "Stop Stock Sync",
+    "action": "Stop stock sync",
+    "description": "Stop the matches you name, or all of them with stop_all true. No new write starts after this answers; one already on its way to a store may still land. The stock stays as it is in every store.",
+    "httpMethod": "POST",
+    "path": "/v1/stock-syncs/stop",
+    "paramsIn": "body",
+    "paginated": false,
+    "splitsData": false,
+    "destructive": false,
+    "fields": [
+      {
+        "name": "matchIds",
+        "field": "match_ids",
+        "displayName": "Match IDs",
+        "type": "string-list",
+        "required": false,
+        "description": "The matches to stop."
+      },
+      {
+        "name": "stopAll",
+        "field": "stop_all",
+        "displayName": "Stop All",
+        "type": "boolean",
+        "required": false,
+        "description": "Stop every sync of this workspace and mode."
+      }
+    ]
+  },
+  {
     "resource": "stores",
     "operation": "storesSettings",
     "operationId": "stores.settings",
@@ -1007,7 +1104,7 @@ export const OPERATIONS: readonly MeitoOperation[] = [
     "operationId": "webhooks.create",
     "name": "Set Your Webhook Address",
     "action": "Set your webhook address",
-    "description": "Meito posts an event to this address when a product or its stock changes in a store, when a WooCommerce store gets an order (a Shopify store too, once it lets Meito read its orders), and when a change you asked for is applied or fails. A workspace has one address for live keys and one for test keys; delete the current one to use another. The answer holds the signing secret, shown only once. Shopify and WooCommerce tell Meito of a change, usually within a minute or two; other stores' changes arrive when Meito next reads them.",
+    "description": "Meito posts an event to this address when a product or its stock changes in a store, when a WooCommerce store gets an order (a Shopify store too, once it lets Meito read its orders), when a change you asked for is applied or fails, and when a stock sync stops by itself. A workspace has one address for live keys and one for test keys; delete the current one to use another. The answer holds the signing secret, shown only once. Shopify and WooCommerce tell Meito of a change, usually within a minute or two; other stores' changes arrive when Meito next reads them.",
     "httpMethod": "POST",
     "path": "/v1/webhooks",
     "paramsIn": "body",
