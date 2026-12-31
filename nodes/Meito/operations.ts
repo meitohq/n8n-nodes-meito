@@ -40,6 +40,10 @@ export const RESOURCES: readonly MeitoResource[] = [
     "name": "Jobs"
   },
   {
+    "value": "billing",
+    "name": "Billing"
+  },
+  {
     "value": "webhooks",
     "name": "Webhooks"
   }
@@ -1085,6 +1089,34 @@ export const OPERATIONS: readonly MeitoOperation[] = [
         "type": "string",
         "required": true,
         "description": "The job's id: job_id of a change applied in the background."
+      }
+    ]
+  },
+  {
+    "resource": "billing",
+    "operation": "billingRead",
+    "operationId": "billing.read",
+    "name": "Read the Bill",
+    "action": "Read the bill",
+    "description": "What a month costs and which client each part belongs to, so an agency can pass it on. Stores are counted once a day while they are connected, and the month is charged when it ends. Shopify stores cost nothing for now. A test key answers with a made-up bill for the sandbox's stores.",
+    "httpMethod": "GET",
+    "path": "/v1/billing",
+    "paramsIn": "query",
+    "paginated": false,
+    "splitsData": false,
+    "destructive": null,
+    "fields": [
+      {
+        "name": "period",
+        "field": "period",
+        "displayName": "Period",
+        "type": "string",
+        "required": false,
+        "description": "This UTC month (the default) or the one before.",
+        "values": [
+          "current",
+          "previous"
+        ]
       }
     ]
   },
