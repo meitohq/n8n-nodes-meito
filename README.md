@@ -35,7 +35,7 @@ Pick a **Resource** (a section of the [API reference](https://meito.dev/docs/api
 
 - **Stores**: list stores, list connections, list a store's listing settings
 - **Connect Links**: create and read links your clients connect their own store with
-- **Catalog**: list products, export a catalog feed (Meta, TikTok, Pinterest)
+- **Catalog**: list products, export a catalog feed (Meta, TikTok, Pinterest, Google)
 - **Matching**: propose, confirm, list and unlink matches across stores
 - **Changes**: find categories and their attributes, preview, apply and undo changes, list them
 - **Jobs**: read a bulk change's progress
